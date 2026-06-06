@@ -4,14 +4,31 @@ import React from "react";
 import styles from "./header.module.scss";
 import Link from "next/link";
 import { LayoutDashboard, ShoppingCart } from "lucide-react";
+import { useCart } from "@/hook/useCart";
+import { useAuth } from "@/hook/useAuth";
+import { useRouter } from "next/navigation";
 
 export default function Header() {
-  const totalItems = 2;
-  const isAuthenticated = false;
+  const { totalItems } = useCart();
+  const { isAuthenticated, isLoading, user, logout } = useAuth();
+  const router = useRouter();
 
-  const handleDashboardClick = () => {};
-  const handleLogoutClick = () => {};
-  const handleLoginClick = () => {};
+  const handleDashboardClick = () => {
+    if (user && user.role === "ADMIN") {
+      router.push("/admin");
+    } else {
+      router.push("/user");
+    }
+  };
+
+  const handleLogoutClick = async () => {
+    await logout();
+  };
+
+  const handleLoginClick = () => {
+    router.push("/auth/login");
+  };
+
   return (
     <header className={styles.header}>
       {/* container */}
@@ -35,8 +52,9 @@ export default function Header() {
               <button
                 onClick={handleLogoutClick}
                 className={styles.logoutButton}
+                disabled={isLoading}
               >
-                Logout
+                {isLoading ? "Logging out..." : "Logout"}
               </button>
             </>
           ) : (
