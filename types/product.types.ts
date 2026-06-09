@@ -1,14 +1,14 @@
-import { Category } from "./category.types";
-
 export interface Product {
   id: string;
   name: string;
   description: string;
+  quantity: number;
   price: number;
   stock: number;
   sku: string;
   imageUrl: string;
   category: string;
+  categoryId: string;
 }
 
 export interface ProductQueryParams {
