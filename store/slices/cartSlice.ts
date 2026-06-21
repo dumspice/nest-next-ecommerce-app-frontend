@@ -46,8 +46,64 @@ const cartSlice = createSlice({
       state.totalItems = total.totalItems;
       state.totalPrice = total.totalPrice;
     },
+
+    decrementQuantity: (state, action: PayloadAction<string>) => {
+      const item = state.items.find(
+        (item) => item.product.id === action.payload,
+      );
+
+      if (item) {
+        if (item.quantity <= 1) {
+          state.items = state.items.filter(
+            (item) => item.product.id !== action.payload,
+          );
+        } else {
+          item.quantity -= 1;
+        }
+
+        const total = calculateTotal(state.items);
+        state.totalItems = total.totalItems;
+        state.totalPrice = total.totalPrice;
+      }
+    },
+
+    incrementQuantity: (state, action: PayloadAction<string>) => {
+      const item = state.items.find(
+        (item) => item.product.id === action.payload,
+      );
+
+      if (item) {
+        item.quantity += 1;
+
+        const total = calculateTotal(state.items);
+        state.totalItems = total.totalItems;
+        state.totalPrice = total.totalPrice;
+      }
+    },
+
+    removeProduct: (state, action: PayloadAction<string>) => {
+      state.items = state.items.filter(
+        (item) => item.product.id !== action.payload,
+      );
+
+      const total = calculateTotal(state.items);
+      state.totalItems = total.totalItems;
+      state.totalPrice = total.totalPrice;
+    },
+
+    clearCart: (state) => {
+      state.items = [];
+      state.totalItems = 0;
+      state.totalPrice = 0;
+    },
   },
 });
 
-export const { addToCart } = cartSlice.actions;
+export const {
+  addToCart,
+  decrementQuantity,
+  incrementQuantity,
+  removeProduct,
+  clearCart,
+} = cartSlice.actions;
 export default cartSlice.reducer;
